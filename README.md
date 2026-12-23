@@ -38,14 +38,14 @@ chmod +x cyberghost-menu.sh
 
 Menu options:
 
-1. Connect to a server in Spain (`--country-code ES`).
+1. Connect to a server. Prompts for an ISO 3166-1 alpha-2 country code (two letters, upper or lower case; `ES` is used when the prompt is left empty).
 2. Disconnect and stop the tunnel.
 3. Show detailed status: OpenVPN remote server, `tun0` address and public IP.
 4. Exit.
 
 ## Notes
 
-- The country code is hardcoded to `ES` in this version.
+- The country code is entered at connect time. It is normalized to upper case and validated as two letters before calling `cyberghostvpn`; a country without CyberGhost servers is reported by the CLI itself.
 - `cyberghostvpn --status` returns a non-zero exit code when the VPN is disconnected; the menu tolerates that instead of exiting.
 - Detecting the remote server depends on the `openvpn` process command line. If CyberGhost changes how it launches the tunnel, option 3 may need updating.
 

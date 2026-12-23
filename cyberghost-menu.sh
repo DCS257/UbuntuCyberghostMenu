@@ -43,6 +43,23 @@ show_status_details() {
     || echo "No se pudo consultar la IP pública"
 }
 
+connect_country() {
+  local code
+
+  read -rp "Código de país ISO 3166-1 alpha-2 (Enter = ES): " code || return 0
+  code=${code:-ES}
+  code=${code^^}
+
+  if ! [[ $code =~ ^[A-Z]{2}$ ]]; then
+    echo "Código inválido: usa dos letras, por ejemplo ES, FR, DE." >&2
+    return 0
+  fi
+
+  echo
+  sudo cyberghostvpn --country-code "$code" --connect \
+    || echo "No se pudo conectar con el código $code." >&2
+}
+
 main() {
   local option
 
@@ -55,14 +72,14 @@ main() {
     echo "═══════════════════════════"
     cyberghostvpn --status || true
     echo
-    echo "  1) Activar (España)"
+    echo "  1) Activar (elegir país, ISO, ES por defecto)"
     echo "  2) Desactivar"
     echo "  3) Estado detallado"
     echo "  4) Salir"
     echo
     read -rp "Elige una opción [1-4]: " option || exit 0
     case $option in
-      1) echo; sudo cyberghostvpn --country-code ES --connect ;;
+      1) echo; connect_country ;;
       2) echo; sudo cyberghostvpn --stop ;;
       3) echo; show_status_details ;;
       4) exit 0 ;;
